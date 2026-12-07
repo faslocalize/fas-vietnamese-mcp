@@ -1,0 +1,74 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.faslocalize/vietnamese-api",
+  "title": "FAS Vietnamese API",
+  "description": "Audit, score and translate into Vietnamese with cited rules. Audits work on the Free plan.",
+  "version": "1.0.0",
+  "websiteUrl": "https://faslocalize.com/developers",
+  "repository": {
+    "url": "https://github.com/faslocalize/fas-vietnamese-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://faslocalize.com/apple-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    },
+    {
+      "src": "https://faslocalize.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.faslocalize.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your FAS API key from https://faslocalize.com/developers, sent as a Bearer token. The Free plan covers audits.",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {fas_api_key}",
+          "variables": {
+            "fas_api_key": {
+              "description": "Your FAS API key",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "vl_live_..."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@faslocalize/mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "FAS_API_KEY",
+          "description": "Your FAS API key from https://faslocalize.com/developers. The Free plan covers audits.",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "vl_live_..."
+        },
+        {
+          "name": "FAS_MCP_ROOTS",
+          "description": "Extra folders audit_file may read, separated by ; on Windows and : elsewhere. The working directory is always allowed.",
+          "isRequired": false,
+          "format": "filepath"
+        }
+      ]
+    }
+  ]
+}

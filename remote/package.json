@@ -1,0 +1,29 @@
+{
+  "name": "@faslocalize/mcp-remote",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remote MCP server for the FAS Vietnamese API: a Cloudflare Worker serving stateless Streamable HTTP at /mcp with the shared FAS tool set.",
+  "license": "MIT",
+  "author": "FAS Localize <business@faslocalize.com> (https://faslocalize.com)",
+  "homepage": "https://faslocalize.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faslocalize/faslocalize-integrations.git",
+    "directory": "mcp/remote"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "leak-scan": "node ../scripts/leak-scan-package.mjs .",
+    "build": "wrangler deploy --dry-run --env staging --outdir ../../node_modules/.cache/fas-mcp-remote-dist && node ../scripts/leak-scan-package.mjs --no-maps ../../node_modules/.cache/fas-mcp-remote-dist",
+    "deploy:staging": "wrangler deploy --env staging",
+    "live-check": "node scripts/live-check.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.120.0"
+  }
+}

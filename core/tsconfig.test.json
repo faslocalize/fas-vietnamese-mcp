@@ -1,0 +1,10 @@
+{
+  // Type-checks the tests and the vitest config (Node + vitest).
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["src", "test", "vitest.config.ts"],
+  "exclude": []
+}

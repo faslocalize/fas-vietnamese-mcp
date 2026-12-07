@@ -1,0 +1,22 @@
+{
+  "name": "@faslocalize/mcp-core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The FAS Vietnamese API tool set for MCP, defined once and shared by the remote (Streamable HTTP) and stdio servers.",
+  "license": "MIT",
+  "author": "FAS Localize <business@faslocalize.com> (https://faslocalize.com)",
+  "homepage": "https://faslocalize.com/developers",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "leak-scan": "node ../scripts/leak-scan-package.mjs ."
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  }
+}

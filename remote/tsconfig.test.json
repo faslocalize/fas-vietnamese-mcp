@@ -1,0 +1,9 @@
+{
+  // Type-checks the tests and the config (Node + vitest). The Worker itself is checked by tsconfig.json.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["src", "test", "vitest.config.ts"]
+}

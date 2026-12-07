@@ -1,0 +1,52 @@
+{
+  "name": "@faslocalize/mcp",
+  "version": "1.0.0",
+  "description": "MCP server for the FAS Vietnamese API: audit, score and translate into Vietnamese from Claude Code, Claude Desktop, VS Code, Cursor and other MCP clients, and audit local locale files.",
+  "license": "MIT",
+  "author": "FAS Localize <business@faslocalize.com> (https://faslocalize.com)",
+  "homepage": "https://faslocalize.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faslocalize/fas-vietnamese-mcp.git"
+  },
+  "bugs": {
+    "email": "business@faslocalize.com"
+  },
+  "mcpName": "com.faslocalize/vietnamese-api",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vietnamese",
+    "translation",
+    "localization",
+    "i18n",
+    "l10n",
+    "translation-quality",
+    "xliff",
+    "gettext"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "faslocalize-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist/index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "leak-scan": "node ../scripts/leak-scan-package.mjs .",
+    "prepack": "node scripts/build.mjs",
+    "live-check": "node scripts/live-check.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  }
+}
